@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -10,8 +10,8 @@
             theme: {
                 extend: {
                     colors: {
-                        forest: '#050a08',
-                        forest_light: '#0c1a14',
+                        forest: '#365e3e',
+                        forest_light: '#28462e',
                         orange_wana: '#d97d25',
                     }
                 }
@@ -22,7 +22,7 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #050a08 0%, #0c1a14 100%);
+            background: linear-gradient(135deg, #365e3e 0%, #28462e 100%);
         }
     </style>
 </head>
@@ -76,3 +76,4 @@
 
 </body>
 </html>
+

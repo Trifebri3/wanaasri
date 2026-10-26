@@ -3,141 +3,261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - WAnA Impact Report</title>
+    <title>@yield('page_title', 'Admin Panel') - WAnA Impact Report</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        forest: '#050a08',
-                        forest_light: '#0c1a14',
+                        forest: '#365e3e',
+                        forest_dark: '#28462e',
+                        forest_light: '#426f4c',
                         orange_wana: '#d97d25',
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
     </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex text-gray-800">
+<body class="bg-[#f4f6f4] min-h-screen flex text-gray-800 antialiased">
 
-    <!-- Sidebar -->
-    <aside class="w-64 bg-forest text-white flex-shrink-0 hidden md:flex flex-col border-r border-white/5">
-        <div class="p-6 border-b border-white/5 flex items-center justify-between">
-            <a href="{{ url('/') }}" target="_blank" class="flex items-center space-x-2">
-                <span class="text-lg font-bold tracking-wider text-orange_wana">WAnA</span>
-                <span class="text-xs text-gray-400">Admin</span>
+    <!-- =========================================================================
+         DESKTOP SIDEBAR
+    ========================================================================= -->
+    <aside class="w-72 bg-[#365e3e] text-white flex-shrink-0 hidden md:flex flex-col border-r border-white/10 shadow-xl z-30">
+        
+        <!-- Brand Header -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between bg-[#28462e]">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md">
+                    <img src="{{ asset('images/logo1.png') }}" alt="WAnA" class="max-h-full max-w-full object-contain">
+                </div>
+                <div>
+                    <span class="text-base font-black tracking-wider text-white block leading-tight">WAnA PANEL</span>
+                    <span class="text-[11px] text-[#d97d25] font-semibold tracking-wide">Pusat Kelola Konten</span>
+                </div>
             </a>
         </div>
-        <nav class="flex-grow p-4 space-y-1">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Dashboard
-            </a>
-            <a href="{{ route('admin.news.index') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.news.*') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Berita (News)
-            </a>
-            <a href="{{ route('admin.teams.index') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.teams.*') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Anggota Tim (Team)
-            </a>
-            <a href="{{ route('admin.programs.index') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.programs.*') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Proyek & Program
-            </a>
-            <a href="{{ route('admin.impacts.index') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.impacts.*') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Dampak (Impact)
-            </a>
-            <a href="{{ route('admin.collaborators.index') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.collaborators.*') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Kolaborator (Partners)
-            </a>
-            <a href="{{ route('admin.activities.index') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.activities.*') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Kegiatan (Activities)
-            </a>
-            <a href="{{ route('admin.galleries.index') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium transition duration-150 {{ request()->routeIs('admin.galleries.*') ? 'bg-orange_wana text-white' : 'text-gray-300 hover:bg-white/5' }}">
-                Galeri Visual (Gallery)
-            </a>
+
+        <!-- Navigation Menu -->
+        <nav class="flex-grow p-4 space-y-6 overflow-y-auto">
+            
+            <!-- Group 1: Ikhtisar -->
+            <div>
+                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Ikhtisar</span>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.dashboard') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.dashboard') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        <span>Dashboard Utama</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Group 2: Tampilan Beranda -->
+            <div>
+                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Tampilan Beranda</span>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.sliders.index') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.sliders.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.sliders.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span>Slider Banner Beranda</span>
+                        </div>
+                        <span class="text-[9px] px-2 py-0.5 rounded-full {{ request()->routeIs('admin.sliders.*') ? 'bg-[#365e3e]/10 text-[#365e3e]' : 'bg-[#d97d25] text-white' }} font-bold">Hero</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Group 3: Konten & Publikasi -->
+            <div>
+                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Publikasi & Dokumen</span>
+                <div class="space-y-1">
+                    <!-- Berita -->
+                    <a href="{{ route('admin.news.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.news.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.news.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2v3m2 3V10"/></svg>
+                        <span>Berita & Publikasi</span>
+                    </a>
+
+                    <!-- Proyek & Program -->
+                    <a href="{{ route('admin.programs.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.programs.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.programs.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span>Proyek & Fokus Isu</span>
+                    </a>
+
+                    <!-- Galeri Visual -->
+                    <a href="{{ route('admin.galleries.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.galleries.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.galleries.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                        <span>Galeri Foto & Album</span>
+                    </a>
+
+                    <!-- Dokumen Perpustakaan -->
+                    <a href="{{ route('admin.documents.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.documents.index') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.documents.index') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                        <span>Dokumen & Pustaka</span>
+                    </a>
+
+                    <!-- Tracking Unduhan -->
+                    <a href="{{ route('admin.documents.downloads') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.documents.downloads') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.documents.downloads') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>Tracking Unduhan</span>
+                        </div>
+                        <span class="text-[9px] px-2 py-0.5 rounded-full {{ request()->routeIs('admin.documents.downloads') ? 'bg-[#365e3e]/10 text-[#365e3e]' : 'bg-white/20 text-white' }} font-bold">Email Leads</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Group 4: Organisasi & Gerakan -->
+            <div>
+                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Organisasi & Gerakan</span>
+                <div class="space-y-1">
+                    <!-- Anggota Tim -->
+                    <a href="{{ route('admin.teams.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.teams.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.teams.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <span>Tim Pengurus & Dewan</span>
+                    </a>
+
+                    <!-- Kolaborator -->
+                    <a href="{{ route('admin.collaborators.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.collaborators.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.collaborators.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        <span>Mitra & Kolaborator</span>
+                    </a>
+
+                    <!-- Dampak -->
+                    <a href="{{ route('admin.impacts.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.impacts.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.impacts.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <span>Statistik Dampak (Impact)</span>
+                    </a>
+
+                    <!-- Kegiatan -->
+                    <a href="{{ route('admin.activities.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.activities.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.activities.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span>Agenda Kegiatan</span>
+                    </a>
+                </div>
+            </div>
+
         </nav>
-        <div class="p-4 border-t border-white/5">
-            <a href="{{ route('admin.logout') }}" class="flex items-center px-4 py-3 rounded-lg text-sm font-medium text-red-400 hover:bg-red-500/10 transition duration-150">
-                Keluar (Logout)
+
+        <!-- Footer Sidebar (User & Logout) -->
+        <div class="p-4 border-t border-white/10 bg-[#28462e]">
+            <div class="flex items-center justify-between mb-3 px-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center font-bold text-xs text-white">
+                        WA
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-white block leading-tight">Admin WAnA</span>
+                        <span class="text-[10px] text-white/60">admin@wana.or.id</span>
+                    </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-emerald-400" title="Online"></span>
+            </div>
+            <a href="{{ route('admin.logout') }}" 
+               class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg text-xs font-bold text-red-200 bg-red-500/10 hover:bg-red-500/20 hover:text-red-100 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                <span>Keluar dari Panel</span>
             </a>
         </div>
     </aside>
 
-    <!-- Main Content Area -->
-    <div class="flex-grow flex flex-col min-w-0">
+    <!-- =========================================================================
+         MAIN CONTENT AREA
+    ========================================================================= -->
+    <div class="flex-grow flex flex-col min-w-0 min-h-screen">
         
-        <!-- Header -->
-        <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6 z-20">
-            <div class="flex items-center">
-                <button class="md:hidden p-2 text-gray-500 hover:text-gray-700 focus:outline-none mr-4" id="mobile-menu-btn">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
+        <!-- Header Topbar -->
+        <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6 z-20 sticky top-0 shadow-sm">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden p-2 text-gray-500 hover:text-gray-700 rounded-lg hover:bg-gray-100 focus:outline-none" id="mobile-menu-btn">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <h1 class="text-lg font-semibold text-gray-800">@yield('page_title', 'Dashboard')</h1>
+                <div>
+                    <h1 class="text-base font-extrabold text-[#365e3e]">@yield('page_title', 'Dashboard')</h1>
+                </div>
             </div>
             
-            <div class="flex items-center space-x-4">
-                <a href="{{ url('/') }}" target="_blank" class="text-xs text-orange_wana font-semibold border border-orange_wana/30 hover:bg-orange_wana hover:text-white px-3 py-1.5 rounded transition">
-                    Lihat Situs Publik
+            <div class="flex items-center gap-3">
+                <a href="{{ url('/') }}" target="_blank" 
+                   class="inline-flex items-center gap-1.5 text-xs text-[#365e3e] font-bold border border-[#365e3e]/30 hover:bg-[#365e3e] hover:text-white px-3.5 py-2 rounded-xl transition shadow-sm">
+                    <span>Lihat Situs Publik</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                 </a>
-                <span class="text-sm text-gray-600 font-medium">Hello, Admin</span>
             </div>
         </header>
 
         <!-- Mobile Navigation Drawer -->
-        <div id="mobile-nav" class="fixed inset-0 z-40 md:hidden hidden">
-            <div class="fixed inset-0 bg-gray-600 bg-opacity-75" id="mobile-backdrop"></div>
-            <div class="fixed inset-y-0 left-0 w-64 bg-forest text-white flex flex-col z-50">
-                <div class="p-6 border-b border-white/5 flex items-center justify-between">
-                    <span class="text-lg font-bold tracking-wider text-orange_wana">WAnA Admin</span>
-                    <button class="text-gray-400 hover:text-white" id="close-mobile-btn">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
+        <div id="mobile-nav" class="fixed inset-0 z-50 md:hidden hidden">
+            <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" id="mobile-backdrop"></div>
+            <div class="fixed inset-y-0 left-0 w-72 bg-[#365e3e] text-white flex flex-col z-50 shadow-2xl">
+                <div class="p-5 border-b border-white/10 flex items-center justify-between bg-[#28462e]">
+                    <span class="text-base font-bold text-white">WAnA Admin</span>
+                    <button class="text-gray-300 hover:text-white" id="close-mobile-btn">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <nav class="flex-grow p-4 space-y-1">
-                    <a href="{{ route('admin.dashboard') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.dashboard') ? 'bg-orange_wana' : 'text-gray-300' }}">Dashboard</a>
-                    <a href="{{ route('admin.news.index') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.news.*') ? 'bg-orange_wana' : 'text-gray-300' }}">Berita</a>
-                    <a href="{{ route('admin.teams.index') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.teams.*') ? 'bg-orange_wana' : 'text-gray-300' }}">Anggota Tim</a>
-                    <a href="{{ route('admin.programs.index') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.programs.*') ? 'bg-orange_wana' : 'text-gray-300' }}">Proyek & Program</a>
-                    <a href="{{ route('admin.impacts.index') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.impacts.*') ? 'bg-orange_wana' : 'text-gray-300' }}">Dampak</a>
-                    <a href="{{ route('admin.collaborators.index') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.collaborators.*') ? 'bg-orange_wana' : 'text-gray-300' }}">Kolaborator</a>
-                    <a href="{{ route('admin.activities.index') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.activities.*') ? 'bg-orange_wana' : 'text-gray-300' }}">Kegiatan</a>
-                    <a href="{{ route('admin.galleries.index') }}" class="block px-4 py-3 rounded-lg text-sm font-medium {{ request()->routeIs('admin.galleries.*') ? 'bg-orange_wana' : 'text-gray-300' }}">Galeri Visual</a>
+                <nav class="flex-grow p-4 space-y-1 overflow-y-auto text-xs font-bold">
+                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dashboard</a>
+                    <a href="{{ route('admin.sliders.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.sliders.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Slider Banner Beranda</a>
+                    <a href="{{ route('admin.news.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.news.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Berita</a>
+                    <a href="{{ route('admin.programs.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.programs.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Proyek & Program</a>
+                    <a href="{{ route('admin.galleries.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.galleries.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Galeri Visual</a>
+                    <a href="{{ route('admin.documents.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.documents.index') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dokumen & Pustaka</a>
+                    <a href="{{ route('admin.documents.downloads') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.documents.downloads') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Tracking Unduhan</a>
+                    <a href="{{ route('admin.teams.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.teams.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Anggota Tim</a>
+                    <a href="{{ route('admin.collaborators.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.collaborators.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Kolaborator</a>
+                    <a href="{{ route('admin.impacts.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.impacts.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dampak</a>
+                    <a href="{{ route('admin.activities.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.activities.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Kegiatan</a>
                 </nav>
-                <div class="p-4 border-t border-white/5">
-                    <a href="{{ route('admin.logout') }}" class="block text-center py-2 px-4 rounded-lg bg-red-600 text-white font-semibold text-sm">Logout</a>
+                <div class="p-4 border-t border-white/10 bg-[#28462e]">
+                    <a href="{{ route('admin.logout') }}" class="block text-center py-2 px-4 rounded-lg bg-red-600 text-white font-bold text-xs">Keluar</a>
                 </div>
             </div>
         </div>
 
         <!-- Main Body -->
-        <main class="flex-grow p-6 overflow-y-auto max-w-7xl w-full mx-auto">
+        <main class="flex-grow p-6 lg:p-8 max-w-7xl w-full mx-auto">
+            
+            <!-- Flash Message: Sukses -->
             @if(session('success'))
-                <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-lg flex items-center space-x-3 shadow-sm" id="success-alert">
-                    <svg class="w-5 h-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span class="text-sm font-medium">{{ session('success') }}</span>
+                <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-2xl flex items-center justify-between shadow-sm" id="success-alert">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span class="text-xs sm:text-sm font-semibold">{{ session('success') }}</span>
+                    </div>
+                    <button type="button" onclick="document.getElementById('success-alert').remove()" class="text-emerald-500 hover:text-emerald-700 p-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
             @endif
 
+            <!-- Flash Message: Error Input -->
             @if($errors->any())
-                <div class="mb-6 bg-red-50 border border-red-200 text-red-800 p-4 rounded-lg shadow-sm">
-                    <div class="flex items-center space-x-3 mb-2">
-                        <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                        </svg>
-                        <span class="text-sm font-semibold">Terdapat kesalahan input:</span>
+                <div class="mb-6 bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-2 mb-2 font-bold text-xs uppercase tracking-wider text-rose-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        <span>Mohon Periksa Input Berikut:</span>
                     </div>
-                    <ul class="list-disc pl-8 space-y-1 text-sm font-light text-red-700">
+                    <ul class="list-disc pl-5 space-y-1 text-xs text-rose-700">
                         @foreach($errors->all() as $error)
                             <li>{{ $error }}</li>
                         @endforeach
@@ -149,6 +269,8 @@
         </main>
         
     </div>
+
+    @stack('scripts')
 
     <script>
         const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -168,7 +290,7 @@
                 alertBox.style.opacity = '0';
                 alertBox.style.transition = 'opacity 0.5s ease-out';
                 setTimeout(() => alertBox.remove(), 500);
-            }, 4000);
+            }, 5000);
         }
     </script>
 </body>

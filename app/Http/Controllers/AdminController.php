@@ -12,6 +12,9 @@ use App\Models\Impact;
 use App\Models\Collaborator;
 use App\Models\Activity;
 use App\Models\Gallery;
+use App\Models\Slider;
+use App\Models\Document;
+use App\Models\DocumentDownload;
 
 class AdminController extends Controller
 {
@@ -53,6 +56,7 @@ class AdminController extends Controller
     public function dashboard()
     {
         $counts = [
+            'sliders' => Slider::count(),
             'news' => News::count(),
             'teams' => Team::count(),
             'programs' => Program::count(),
@@ -60,6 +64,8 @@ class AdminController extends Controller
             'collaborators' => Collaborator::count(),
             'activities' => Activity::count(),
             'galleries' => Gallery::count(),
+            'documents' => Document::count(),
+            'downloads' => DocumentDownload::count(),
         ];
         return view('admin.dashboard', compact('counts'));
     }
@@ -69,10 +75,10 @@ class AdminController extends Controller
     {
         if ($request->hasFile($fieldName)) {
             $request->validate([
-                $fieldName => 'image|mimes:jpeg,png,jpg,gif,svg|max:2048' // max 2MB
+                $fieldName => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120' // max 5MB
             ], [
-                "$fieldName.max" => "Ukuran gambar tidak boleh melebihi 2MB.",
-                "$fieldName.image" => "Berkas harus berupa gambar."
+                "$fieldName.max" => "Ukuran gambar tidak boleh melebihi 5MB.",
+                "$fieldName.image" => "Berkas harus berupa gambar valid (JPG, PNG, WEBP, SVG)."
             ]);
 
             $file = $request->file($fieldName);
@@ -491,62 +497,120 @@ class AdminController extends Controller
         return redirect()->route('admin.activities.index')->with('success', 'Kegiatan berhasil dihapus.');
     }
 
-    // 7. Galleries CRUD
+    // 7. Galleries (Albums) CRUD
     public function galleriesIndex()
     {
-        $galleries = Gallery::orderBy('created_at', 'desc')->get();
+        $galleries = Gallery::orderBy('event_date', 'desc')->orderBy('created_at', 'desc')->get();
         return view('admin.galleries.index', compact('galleries'));
     }
 
     public function galleriesStore(Request $request)
     {
         $request->validate([
-            'title_id' => 'required',
-            'title_en' => 'required',
-            'category_id' => 'required',
-            'category_en' => 'required',
-            'image' => 'required|image|max:2048',
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'category_id' => 'required|string|max:100',
+            'category_en' => 'nullable|string|max:100',
+            'location_id' => 'nullable|string|max:150',
+            'location_en' => 'nullable|string|max:150',
+            'event_date' => 'nullable|date',
+            'image' => 'nullable|image|max:3072',
+            'photos.*' => 'nullable|image|max:3072',
+            'photo_urls' => 'nullable|string',
         ]);
 
         $imagePath = $this->handleImageUpload($request, 'image');
 
+        $photos = [];
+        if ($request->hasFile('photos')) {
+            foreach ($request->file('photos') as $file) {
+                $path = $file->store('uploads', 'public');
+                $photos[] = '/storage/' . $path;
+            }
+        }
+        if ($request->filled('photo_urls')) {
+            $urls = array_filter(array_map('trim', explode("\n", $request->photo_urls)));
+            $photos = array_merge($photos, $urls);
+        }
+
+        if (empty($imagePath) && count($photos) > 0) {
+            $imagePath = $photos[0];
+        }
+
+        if (empty($photos) && !empty($imagePath)) {
+            $photos = [$imagePath];
+        }
+
         Gallery::create([
+            'slug' => $request->slug ?: \Illuminate\Support\Str::slug($request->title_id),
             'title_id' => $request->title_id,
-            'title_en' => $request->title_en,
+            'title_en' => $request->title_en ?: $request->title_id,
             'category_id' => $request->category_id,
-            'category_en' => $request->category_en,
-            'image' => $imagePath,
+            'category_en' => $request->category_en ?: $request->category_id,
+            'location_id' => $request->location_id,
+            'location_en' => $request->location_en ?: $request->location_id,
+            'event_date' => $request->event_date ?: now(),
+            'image' => $imagePath ?: '/images/gambar1.png',
+            'photos' => $photos,
+            'is_featured' => $request->has('is_featured') ? (bool)$request->is_featured : true,
             'description_id' => $request->description_id,
             'description_en' => $request->description_en,
         ]);
 
-        return redirect()->route('admin.galleries.index')->with('success', 'Item galeri berhasil ditambahkan.');
+        return redirect()->route('admin.galleries.index')->with('success', 'Album foto kegiatan berhasil ditambahkan.');
     }
 
     public function galleriesUpdate(Request $request, $id)
     {
         $gallery = Gallery::findOrFail($id);
         $request->validate([
-            'title_id' => 'required',
-            'title_en' => 'required',
-            'category_id' => 'required',
-            'category_en' => 'required',
-            'image' => 'nullable|image|max:2048',
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'category_id' => 'required|string|max:100',
+            'category_en' => 'nullable|string|max:100',
+            'location_id' => 'nullable|string|max:150',
+            'location_en' => 'nullable|string|max:150',
+            'event_date' => 'nullable|date',
+            'image' => 'nullable|image|max:3072',
+            'photos.*' => 'nullable|image|max:3072',
+            'photo_urls' => 'nullable|string',
         ]);
 
         $imagePath = $this->handleImageUpload($request, 'image', $gallery->image);
 
+        $photos = is_array($gallery->photos) ? $gallery->photos : [];
+        if ($request->hasFile('photos')) {
+            foreach ($request->file('photos') as $file) {
+                $path = $file->store('uploads', 'public');
+                $photos[] = '/storage/' . $path;
+            }
+        }
+        if ($request->filled('photo_urls')) {
+            $urls = array_filter(array_map('trim', explode("\n", $request->photo_urls)));
+            $photos = array_merge($photos, $urls);
+        }
+
+        if (empty($imagePath) && count($photos) > 0) {
+            $imagePath = $photos[0];
+        }
+
         $gallery->update([
+            'slug' => $request->slug ?: ($gallery->slug ?: \Illuminate\Support\Str::slug($request->title_id)),
             'title_id' => $request->title_id,
-            'title_en' => $request->title_en,
+            'title_en' => $request->title_en ?: $request->title_id,
             'category_id' => $request->category_id,
-            'category_en' => $request->category_en,
-            'image' => $imagePath,
+            'category_en' => $request->category_en ?: $request->category_id,
+            'location_id' => $request->location_id,
+            'location_en' => $request->location_en ?: $request->location_id,
+            'event_date' => $request->event_date ?: $gallery->event_date,
+            'image' => $imagePath ?: $gallery->image,
+            'photos' => array_values(array_unique($photos)),
+            'is_featured' => $request->has('is_featured') ? (bool)$request->is_featured : $gallery->is_featured,
             'description_id' => $request->description_id,
             'description_en' => $request->description_en,
         ]);
 
-        return redirect()->route('admin.galleries.index')->with('success', 'Item galeri berhasil diperbarui.');
+        return redirect()->route('admin.galleries.index')->with('success', 'Album foto kegiatan berhasil diperbarui.');
     }
 
     public function galleriesDelete($id)
@@ -554,5 +618,286 @@ class AdminController extends Controller
         $gallery = Gallery::findOrFail($id);
         $gallery->delete();
         return redirect()->route('admin.galleries.index')->with('success', 'Item galeri berhasil dihapus.');
+    }
+
+    // Sliders CRUD
+    public function slidersIndex()
+    {
+        $sliders = Slider::orderBy('order')->orderBy('id', 'desc')->get();
+        return view('admin.sliders.index', compact('sliders'));
+    }
+
+    public function slidersStore(Request $request)
+    {
+        $request->validate([
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'subtitle_id' => 'nullable|string',
+            'subtitle_en' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'image_url' => 'nullable|string',
+            'button_text_id' => 'nullable|string|max:100',
+            'button_text_en' => 'nullable|string|max:100',
+            'button_url' => 'nullable|string|max:255',
+            'order' => 'nullable|integer',
+        ]);
+
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imagePath = $this->handleImageUpload($request, 'image');
+        } elseif ($request->filled('image_url')) {
+            $imagePath = trim($request->image_url);
+        } else {
+            $imagePath = '/images/gambar1.png';
+        }
+
+        Slider::create([
+            'title_id' => $request->title_id,
+            'title_en' => $request->title_en,
+            'subtitle_id' => $request->subtitle_id,
+            'subtitle_en' => $request->subtitle_en,
+            'image' => $imagePath,
+            'button_text_id' => $request->button_text_id ?: 'Bergabung Sekarang',
+            'button_text_en' => $request->button_text_en ?: 'Join Us Now',
+            'button_url' => $request->button_url ?: '#dukung',
+            'order' => $request->order ?? 0,
+            'is_active' => $request->has('is_active') ? (bool)$request->is_active : true,
+        ]);
+
+        return redirect()->route('admin.sliders.index')->with('success', 'Slide banner berhasil ditambahkan.');
+    }
+
+    public function slidersUpdate(Request $request, $id)
+    {
+        $slider = Slider::findOrFail($id);
+
+        $request->validate([
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'subtitle_id' => 'nullable|string',
+            'subtitle_en' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'image_url' => 'nullable|string',
+            'button_text_id' => 'nullable|string|max:100',
+            'button_text_en' => 'nullable|string|max:100',
+            'button_url' => 'nullable|string|max:255',
+            'order' => 'nullable|integer',
+        ]);
+
+        $imagePath = $slider->image;
+        if ($request->hasFile('image')) {
+            $imagePath = $this->handleImageUpload($request, 'image', $slider->image);
+        } elseif ($request->filled('image_url')) {
+            $imagePath = trim($request->image_url);
+        }
+
+        $slider->update([
+            'title_id' => $request->title_id,
+            'title_en' => $request->title_en,
+            'subtitle_id' => $request->subtitle_id,
+            'subtitle_en' => $request->subtitle_en,
+            'image' => $imagePath,
+            'button_text_id' => $request->button_text_id ?: 'Bergabung Sekarang',
+            'button_text_en' => $request->button_text_en ?: 'Join Us Now',
+            'button_url' => $request->button_url ?: '#dukung',
+            'order' => $request->order ?? 0,
+            'is_active' => $request->has('is_active') ? (bool)$request->is_active : false,
+        ]);
+
+        return redirect()->route('admin.sliders.index')->with('success', 'Slide banner berhasil diperbarui.');
+    }
+
+    public function slidersToggle($id)
+    {
+        $slider = Slider::findOrFail($id);
+        $slider->is_active = !$slider->is_active;
+        $slider->save();
+
+        $statusText = $slider->is_active ? 'Aktif (Tampil di Beranda)' : 'Nonaktif (Disembunyikan)';
+        return redirect()->route('admin.sliders.index')->with('success', "Status slide '{$slider->title_id}' berhasil diubah menjadi: {$statusText}");
+    }
+
+    public function slidersDelete($id)
+    {
+        $slider = Slider::findOrFail($id);
+        $slider->delete();
+        return redirect()->route('admin.sliders.index')->with('success', 'Slide banner berhasil dihapus.');
+    }
+
+    // Documents & Library CRUD
+    public function documentsIndex()
+    {
+        $documents = Document::withCount('downloads')->orderBy('order')->orderBy('id', 'desc')->get();
+        return view('admin.documents.index', compact('documents'));
+    }
+
+    public function documentsStore(Request $request)
+    {
+        $request->validate([
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'category' => 'required|string|max:100',
+            'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'file_url' => 'nullable|string|max:1000',
+            'file_upload' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,zip|max:51200',
+            'description_id' => 'nullable|string',
+            'description_en' => 'nullable|string',
+            'file_size' => 'nullable|string|max:50',
+            'file_type' => 'nullable|string|max:20',
+            'year' => 'nullable|string|max:10',
+            'order' => 'nullable|integer',
+        ], [
+            'title_id.required' => 'Judul dokumen wajib diisi.',
+            'category.required' => 'Kategori dokumen wajib dipilih atau diisi.',
+        ]);
+
+        if (empty($request->file_url) && !$request->hasFile('file_upload')) {
+            return back()->withInput()->withErrors(['file_url' => 'Mohon sediakan tautan unduhan (Google Drive / Cloud) atau unggah berkas dokumen.']);
+        }
+
+        $coverPath = $this->handleImageUpload($request, 'cover_image');
+
+        $fileUrl = $request->file_url;
+        $fileSize = $request->file_size;
+        $fileType = $request->file_type ?: 'PDF';
+
+        if ($request->hasFile('file_upload')) {
+            $file = $request->file('file_upload');
+            $path = $file->store('documents', 'public');
+            $fileUrl = '/storage/' . $path;
+
+            if (empty($fileSize)) {
+                $bytes = $file->getSize();
+                $fileSize = $bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : round($bytes / 1024, 1) . ' KB';
+            }
+            if (empty($request->file_type)) {
+                $fileType = strtoupper($file->getClientOriginalExtension());
+            }
+        }
+
+        Document::create([
+            'title_id' => $request->title_id,
+            'title_en' => $request->title_en,
+            'category' => $request->category,
+            'cover_image' => $coverPath,
+            'file_url' => $fileUrl,
+            'description_id' => $request->description_id,
+            'description_en' => $request->description_en,
+            'file_size' => $fileSize,
+            'file_type' => $fileType,
+            'year' => $request->year ?: date('Y'),
+            'order' => $request->order ?? 0,
+            'is_active' => $request->has('is_active') ? (bool)$request->is_active : true,
+        ]);
+
+        return redirect()->route('admin.documents.index')->with('success', 'Dokumen pustaka berhasil ditambahkan.');
+    }
+
+    public function documentsUpdate(Request $request, $id)
+    {
+        $document = Document::findOrFail($id);
+
+        $request->validate([
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'category' => 'required|string|max:100',
+            'cover_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'file_url' => 'nullable|string|max:1000',
+            'file_upload' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,zip|max:51200',
+            'description_id' => 'nullable|string',
+            'description_en' => 'nullable|string',
+            'file_size' => 'nullable|string|max:50',
+            'file_type' => 'nullable|string|max:20',
+            'year' => 'nullable|string|max:10',
+            'order' => 'nullable|integer',
+        ]);
+
+        $coverPath = $document->cover_image;
+        if ($request->hasFile('cover_image')) {
+            $coverPath = $this->handleImageUpload($request, 'cover_image', $document->cover_image);
+        }
+
+        $fileUrl = $request->file_url ?: $document->file_url;
+        $fileSize = $request->file_size ?: $document->file_size;
+        $fileType = $request->file_type ?: ($document->file_type ?: 'PDF');
+
+        if ($request->hasFile('file_upload')) {
+            $file = $request->file('file_upload');
+            $path = $file->store('documents', 'public');
+            $fileUrl = '/storage/' . $path;
+
+            if (empty($request->file_size)) {
+                $bytes = $file->getSize();
+                $fileSize = $bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : round($bytes / 1024, 1) . ' KB';
+            }
+            if (empty($request->file_type)) {
+                $fileType = strtoupper($file->getClientOriginalExtension());
+            }
+        }
+
+        $document->update([
+            'title_id' => $request->title_id,
+            'title_en' => $request->title_en,
+            'category' => $request->category,
+            'cover_image' => $coverPath,
+            'file_url' => $fileUrl,
+            'description_id' => $request->description_id,
+            'description_en' => $request->description_en,
+            'file_size' => $fileSize,
+            'file_type' => $fileType,
+            'year' => $request->year ?: date('Y'),
+            'order' => $request->order ?? 0,
+            'is_active' => $request->has('is_active') ? (bool)$request->is_active : true,
+        ]);
+
+        return redirect()->route('admin.documents.index')->with('success', 'Dokumen pustaka berhasil diperbarui.');
+    }
+
+    public function documentsDelete($id)
+    {
+        $document = Document::findOrFail($id);
+        $document->delete();
+        return redirect()->route('admin.documents.index')->with('success', 'Dokumen pustaka berhasil dihapus.');
+    }
+
+    // Document Downloads Tracking
+    public function documentDownloads(Request $request)
+    {
+        $query = DocumentDownload::with('document')->orderBy('downloaded_at', 'desc');
+
+        if ($request->has('document_id') && !empty($request->document_id)) {
+            $query->where('document_id', $request->document_id);
+        }
+
+        if ($request->has('search') && !empty($request->search)) {
+            $term = $request->search;
+            $query->where(function ($q) use ($term) {
+                $q->where('email', 'like', "%{$term}%")
+                  ->orWhere('name', 'like', "%{$term}%")
+                  ->orWhere('institution', 'like', "%{$term}%")
+                  ->orWhere('ip_address', 'like', "%{$term}%");
+            });
+        }
+
+        $downloads = $query->paginate(25);
+        $documents = Document::orderBy('title_id')->get();
+
+        $stats = [
+            'total_downloads' => DocumentDownload::count(),
+            'unique_emails' => DocumentDownload::distinct('email')->count('email'),
+            'this_month' => DocumentDownload::whereMonth('downloaded_at', now()->month)
+                                            ->whereYear('downloaded_at', now()->year)
+                                            ->count(),
+            'top_document' => Document::orderBy('download_count', 'desc')->first(),
+        ];
+
+        return view('admin.documents.downloads', compact('downloads', 'documents', 'stats'));
+    }
+
+    public function documentDownloadDelete($id)
+    {
+        $log = DocumentDownload::findOrFail($id);
+        $log->delete();
+        return back()->with('success', 'Log unduhan berhasil dihapus.');
     }
 }

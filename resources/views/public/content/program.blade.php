@@ -1,4 +1,5 @@
-<section id="proyek" class="py-24 bg-gray-50 relative">
+<section id="program" class="py-24 bg-gray-50 relative">
+    <span id="proyek" class="sr-only"></span>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         <div class="text-center mb-16 max-w-3xl mx-auto">

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class News extends Model
 {
     protected $fillable = [
-        'title_id', 'title_en', 'slug', 'content_id', 'content_en', 'image', 'published_at'
+        'title_id', 'title_en', 'slug', 'content_id', 'content_en', 'image', 'views', 'published_at'
     ];
 
     protected $casts = [

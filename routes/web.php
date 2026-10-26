@@ -10,10 +10,25 @@ Route::get('/lang/{locale}', [LanguageController::class, 'switch'])->name('lang.
 
 // 2. Public Routes
 Route::get('/', [PublicController::class, 'index'])->name('home');
+Route::get('/tentang', [PublicController::class, 'tentang'])->name('public.tentang');
+Route::get('/mitra', [PublicController::class, 'mitra'])->name('public.mitra');
+Route::get('/tim', [PublicController::class, 'tim'])->name('public.tim');
+Route::get('/kontak', [PublicController::class, 'kontak'])->name('public.kontak');
+Route::post('/kontak', [PublicController::class, 'kontakSubmit'])->name('public.kontak.submit');
+
+Route::get('/program', [PublicController::class, 'program'])->name('public.program');
+Route::get('/kegiatan', [PublicController::class, 'kegiatan'])->name('public.kegiatan');
+Route::get('/galeri', [PublicController::class, 'galeriIndex'])->name('public.galeri.index');
+Route::get('/galeri/{slug}', [PublicController::class, 'galeriShow'])->name('public.galeri.show');
+
+// Legacy routes redirected or kept for compatibility
 Route::get('/tim-mitra', [PublicController::class, 'timMitra'])->name('public.tim-mitra');
 Route::get('/kegiatan-galeri', [PublicController::class, 'kegiatanGaleri'])->name('public.kegiatan-galeri');
+
 Route::get('/berita', [PublicController::class, 'beritaIndex'])->name('public.berita.index');
 Route::get('/berita/{slug}', [PublicController::class, 'beritaShow'])->name('public.berita.show');
+Route::get('/perpustakaan', [PublicController::class, 'perpustakaan'])->name('public.perpustakaan');
+Route::post('/perpustakaan/download/{id}', [PublicController::class, 'perpustakaanDownload'])->name('public.perpustakaan.download');
 
 // 3. Admin Authentication Routes
 Route::get('/admin/login', [AdminController::class, 'showLogin'])->name('admin.login');
@@ -65,4 +80,19 @@ Route::middleware('admin')->prefix('admin')->group(function () {
     Route::post('/galleries', [AdminController::class, 'galleriesStore'])->name('admin.galleries.store');
     Route::post('/galleries/update/{id}', [AdminController::class, 'galleriesUpdate'])->name('admin.galleries.update');
     Route::get('/galleries/delete/{id}', [AdminController::class, 'galleriesDelete'])->name('admin.galleries.delete');
+
+    // Sliders CRUD
+    Route::get('/sliders', [AdminController::class, 'slidersIndex'])->name('admin.sliders.index');
+    Route::post('/sliders', [AdminController::class, 'slidersStore'])->name('admin.sliders.store');
+    Route::post('/sliders/update/{id}', [AdminController::class, 'slidersUpdate'])->name('admin.sliders.update');
+    Route::get('/sliders/toggle/{id}', [AdminController::class, 'slidersToggle'])->name('admin.sliders.toggle');
+    Route::get('/sliders/delete/{id}', [AdminController::class, 'slidersDelete'])->name('admin.sliders.delete');
+
+    // Documents & Library CRUD + Tracking
+    Route::get('/documents', [AdminController::class, 'documentsIndex'])->name('admin.documents.index');
+    Route::post('/documents', [AdminController::class, 'documentsStore'])->name('admin.documents.store');
+    Route::post('/documents/update/{id}', [AdminController::class, 'documentsUpdate'])->name('admin.documents.update');
+    Route::get('/documents/delete/{id}', [AdminController::class, 'documentsDelete'])->name('admin.documents.delete');
+    Route::get('/documents/downloads', [AdminController::class, 'documentDownloads'])->name('admin.documents.downloads');
+    Route::get('/documents/downloads/delete/{id}', [AdminController::class, 'documentDownloadDelete'])->name('admin.documents.downloads.delete');
 });
