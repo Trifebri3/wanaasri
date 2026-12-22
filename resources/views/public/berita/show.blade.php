@@ -164,9 +164,44 @@
                     </div>
                 </div>
 
-                <!-- Text Content (Clean Editorial Formatting) -->
-                <div class="prose max-w-none text-gray-700 leading-relaxed font-light text-base space-y-6">
-                    {!! nl2br(e($article->content)) !!}
+                <!-- Text Content (Supports Full Rich-Text HTML + Legacy Plain Text) -->
+                <style>
+                    .article-content h1, .article-content h2, .article-content h3, .article-content h4 {
+                        color: var(--wana-heading, #365e3e);
+                        font-weight: 800;
+                        line-height: 1.3;
+                        margin-top: 1.5rem;
+                        margin-bottom: 0.75rem;
+                    }
+                    .article-content h1 { font-size: 1.875rem; }
+                    .article-content h2 { font-size: 1.5rem; }
+                    .article-content h3 { font-size: 1.25rem; }
+                    .article-content p { margin-bottom: 1.1rem; line-height: 1.85; }
+                    .article-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.1rem; }
+                    .article-content ol { list-style-type: decimal; padding-left: 1.5rem; margin-bottom: 1.1rem; }
+                    .article-content li { margin-bottom: 0.35rem; }
+                    .article-content blockquote {
+                        border-left: 4px solid var(--wana-accent, #d97d25);
+                        background: #fafbfa;
+                        padding: 1rem 1.25rem;
+                        border-radius: 0 1rem 1rem 0;
+                        font-style: italic;
+                        margin: 1.5rem 0;
+                        color: #374151;
+                    }
+                    .article-content a { color: var(--wana-accent, #d97d25); text-decoration: underline; font-weight: 600; }
+                    .article-content img { border-radius: 1rem; max-width: 100%; height: auto; margin: 1.5rem auto; display: block; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+                </style>
+                <div class="article-content max-w-none text-gray-700 leading-relaxed font-light text-base">
+                    @php
+                        $rawContent = $article->content ?? '';
+                        $isHtml = $rawContent !== strip_tags($rawContent);
+                    @endphp
+                    @if($isHtml)
+                        {!! $rawContent !!}
+                    @else
+                        {!! nl2br(e($rawContent)) !!}
+                    @endif
                 </div>
 
                 <!-- Article Bottom Metadata & Tag -->
@@ -189,36 +224,6 @@
             <!-- Right Sidebar Column (4 cols) -->
             <div class="lg:col-span-4 space-y-8">
                 
-                <!-- Related Project Impact Card -->
-                <div class="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="w-2 h-2 rounded-full bg-[#d97d25]"></span>
-                        <span class="text-[10px] font-bold text-[#d97d25] uppercase tracking-wider">STATISTIK AKSI TERKAIT</span>
-                    </div>
-                    <h3 class="text-base font-bold text-[#365e3e] leading-snug mb-4">
-                        Capaian Inisiatif Green Expedition
-                    </h3>
-
-                    <div class="space-y-3">
-                        <div class="p-3.5 rounded-xl bg-[#fafbfa] border border-gray-100 flex items-center justify-between">
-                            <span class="text-xs text-gray-600 font-light">Siswa/i Terlibat</span>
-                            <span class="text-sm font-black text-[#d97d25]">30+ Murid SD</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-[#fafbfa] border border-gray-100 flex items-center justify-between">
-                            <span class="text-xs text-gray-600 font-light">Sesi Pembelajaran</span>
-                            <span class="text-sm font-black text-[#365e3e]">6 Modul Edukasi</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-[#fafbfa] border border-gray-100 flex items-center justify-between">
-                            <span class="text-xs text-gray-600 font-light">Bibit Pohon Tertanam</span>
-                            <span class="text-sm font-black text-[#d97d25]">20 Bibit Asli</span>
-                        </div>
-                        <div class="p-3.5 rounded-xl bg-[#fafbfa] border border-gray-100 flex items-center justify-between">
-                            <span class="text-xs text-gray-600 font-light">Wilayah Target</span>
-                            <span class="text-sm font-black text-[#365e3e]">Pulau Nasi, Aceh</span>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Recent Posts Box -->
                 <div class="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
                     <h3 class="text-xs font-bold text-[#365e3e] uppercase tracking-wider border-b border-gray-100 pb-3 mb-5">
@@ -255,8 +260,8 @@
                         <p class="text-white/80 text-xs font-light leading-relaxed mb-5">
                             Untuk permohonan wawancara, rilis pers resmi, atau dokumentasi visual aksi konservasi WAnA, hubungi surel kami:
                         </p>
-                        <a href="mailto:wanaasriofficial@gmail.com" class="inline-block w-full text-center py-2.5 px-4 rounded-xl bg-white text-[#365e3e] font-bold text-xs hover:bg-gray-100 transition shadow">
-                            wanaasriofficial@gmail.com
+                        <a href="mailto:{{ $setting('kontak_email', 'wanaasriofficial@gmail.com') }}" class="inline-block w-full text-center py-2.5 px-4 rounded-xl bg-white text-[#365e3e] font-bold text-xs hover:bg-gray-100 transition shadow">
+                            {{ $setting('kontak_email', 'wanaasriofficial@gmail.com') }}
                         </a>
                     </div>
                 </div>

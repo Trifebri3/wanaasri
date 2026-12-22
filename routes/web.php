@@ -62,10 +62,13 @@ Route::middleware('admin')->prefix('admin')->group(function () {
     Route::get('/analytics/messages/read/{id}', [AdminAnalyticsController::class, 'messageRead'])->name('admin.messages.read');
     Route::get('/analytics/messages/delete/{id}', [AdminAnalyticsController::class, 'messageDelete'])->name('admin.messages.delete');
     
-    // News CRUD
+    // News CRUD (Full Editorial Studio)
     Route::get('/news', [AdminController::class, 'newsIndex'])->name('admin.news.index');
+    Route::get('/news/create', [AdminController::class, 'newsCreate'])->name('admin.news.create');
     Route::post('/news', [AdminController::class, 'newsStore'])->name('admin.news.store');
+    Route::get('/news/{id}/edit', [AdminController::class, 'newsEdit'])->name('admin.news.edit');
     Route::post('/news/update/{id}', [AdminController::class, 'newsUpdate'])->name('admin.news.update');
+    Route::post('/news/upload-image', [AdminController::class, 'newsUploadInlineImage'])->name('admin.news.upload-image');
     Route::get('/news/delete/{id}', [AdminController::class, 'newsDelete'])->name('admin.news.delete');
 
     // Teams CRUD

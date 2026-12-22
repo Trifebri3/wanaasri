@@ -92,61 +92,104 @@ class AdminController extends Controller
         return $currentPath;
     }
 
-    // 1. News CRUD
+    // 1. News CRUD (Full Media Editorial Studio)
     public function newsIndex()
     {
-        $news = News::orderBy('published_at', 'desc')->get();
+        $news = News::orderBy('published_at', 'desc')->orderBy('id', 'desc')->get();
         return view('admin.news.index', compact('news'));
+    }
+
+    public function newsCreate()
+    {
+        return view('admin.news.form', ['article' => null]);
+    }
+
+    public function newsEdit($id)
+    {
+        $article = News::findOrFail($id);
+        return view('admin.news.form', compact('article'));
+    }
+
+    public function newsUploadInlineImage(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:10240',
+        ]);
+
+        $url = app(FileCompressionService::class)->storeCompressedImage($request->file('image'), 'uploads/articles');
+
+        return response()->json(['url' => $url]);
     }
 
     public function newsStore(Request $request)
     {
         $request->validate([
-            'title_id' => 'required',
-            'title_en' => 'required',
-            'content_id' => 'required',
-            'content_en' => 'required',
-            'image' => 'required|image|max:2048',
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'content_id' => 'required|string',
+            'content_en' => 'nullable|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp,svg|max:10240',
+            'published_at' => 'nullable|date',
         ]);
 
-        $imagePath = $this->handleImageUpload($request, 'image');
+        $imagePath = $this->handleImageUpload($request, 'image', null, 'uploads/news');
+        $titleEn = $request->filled('title_en') ? $request->title_en : $request->title_id;
+        $contentEn = $request->filled('content_en') ? $request->content_en : $request->content_id;
+
+        $baseSlug = Str::slug($request->title_id);
+        $slug = $baseSlug;
+        $counter = 1;
+        while (News::where('slug', $slug)->exists()) {
+            $slug = $baseSlug . '-' . $counter++;
+        }
 
         News::create([
             'title_id' => $request->title_id,
-            'title_en' => $request->title_en,
-            'slug' => Str::slug($request->title_en),
+            'title_en' => $titleEn,
+            'slug' => $slug,
             'content_id' => $request->content_id,
-            'content_en' => $request->content_en,
+            'content_en' => $contentEn,
             'image' => $imagePath,
-            'published_at' => now(),
+            'published_at' => $request->published_at ?: now(),
         ]);
 
-        return redirect()->route('admin.news.index')->with('success', 'Berita berhasil ditambahkan.');
+        return redirect()->route('admin.news.index')->with('success', 'Berita berhasil dipublikasikan!');
     }
 
     public function newsUpdate(Request $request, $id)
     {
         $news = News::findOrFail($id);
         $request->validate([
-            'title_id' => 'required',
-            'title_en' => 'required',
-            'content_id' => 'required',
-            'content_en' => 'required',
-            'image' => 'nullable|image|max:2048',
+            'title_id' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'content_id' => 'required|string',
+            'content_en' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp,svg|max:10240',
+            'published_at' => 'nullable|date',
         ]);
 
-        $imagePath = $this->handleImageUpload($request, 'image', $news->image);
+        $imagePath = $this->handleImageUpload($request, 'image', $news->image, 'uploads/news');
+        $titleEn = $request->filled('title_en') ? $request->title_en : $request->title_id;
+        $contentEn = $request->filled('content_en') ? $request->content_en : $request->content_id;
+
+        $baseSlug = Str::slug($request->title_id);
+        $slug = $baseSlug;
+        $counter = 1;
+        while (News::where('slug', $slug)->where('id', '!=', $news->id)->exists()) {
+            $slug = $baseSlug . '-' . $counter++;
+        }
 
         $news->update([
             'title_id' => $request->title_id,
-            'title_en' => $request->title_en,
-            'slug' => Str::slug($request->title_en),
+            'title_en' => $titleEn,
+            'slug' => $slug,
             'content_id' => $request->content_id,
-            'content_en' => $request->content_en,
+            'content_en' => $contentEn,
             'image' => $imagePath,
+            'published_at' => $request->published_at ?: $news->published_at,
         ]);
 
-        return redirect()->route('admin.news.index')->with('success', 'Berita berhasil diperbarui.');
+        return redirect()->route('admin.news.index')->with('success', 'Berita berhasil diperbarui!');
     }
 
     public function newsDelete($id)
@@ -176,11 +219,15 @@ class AdminController extends Controller
 
         $photoPath = $this->handleImageUpload($request, 'photo');
 
+        $type = $request->type === '__custom__' && $request->filled('custom_type')
+            ? trim($request->custom_type)
+            : $request->type;
+
         Team::create([
             'name' => $request->name,
             'role_id' => $request->role_id,
             'role_en' => $request->role_en,
-            'type' => $request->type,
+            'type' => $type,
             'photo' => $photoPath,
             'linkedin' => $request->linkedin,
             'instagram' => $request->instagram,
@@ -204,11 +251,15 @@ class AdminController extends Controller
 
         $photoPath = $this->handleImageUpload($request, 'photo', $team->photo);
 
+        $type = $request->type === '__custom__' && $request->filled('custom_type')
+            ? trim($request->custom_type)
+            : $request->type;
+
         $team->update([
             'name' => $request->name,
             'role_id' => $request->role_id,
             'role_en' => $request->role_en,
-            'type' => $request->type,
+            'type' => $type,
             'photo' => $photoPath,
             'linkedin' => $request->linkedin,
             'instagram' => $request->instagram,
