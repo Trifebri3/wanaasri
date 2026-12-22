@@ -8,22 +8,20 @@
 <div class="relative pt-32 pb-20 overflow-hidden border-b border-white/5 bg-[#365e3e]">
     <!-- Silhouette Photo Background -->
     <div class="absolute inset-0 z-0">
-        <img src="{{ asset('images/gambar1.png') }}" alt="WAnA Silhouette" class="w-full h-full object-cover object-center">
+        <img src="{{ $setting('kegiatan_hero_bg', asset('images/gambar1.png')) }}" alt="WAnA Silhouette" class="w-full h-full object-cover object-center">
         <div class="absolute inset-0 bg-[#365e3e]/90 backdrop-blur-[1px]"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#d97d25] mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>{{ app()->getLocale() === 'en' ? 'Field Timeline' : 'Rekam Jejak Operasional' }}</span>
+            <span>{{ $setting('kegiatan_hero_badge', 'Rekam Jejak Operasional') }}</span>
         </div>
         <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-md">
-            {{ app()->getLocale() === 'en' ? 'Milestones & Field Actions' : 'Kegiatan & Aksi Nyata Lapangan' }}
+            {{ $setting('kegiatan_hero_title', 'Kegiatan & Aksi Nyata Lapangan') }}
         </h1>
         <p class="max-w-2xl mx-auto text-base text-gray-200 font-light leading-relaxed drop-shadow">
-            {{ app()->getLocale() === 'en'
-                ? 'A chronological record of ground-level conservation efforts, community dialogues, and environmental actions led by WAnA.'
-                : 'Catatan kronologis rangkaian aksi konservasi lapangan, dialog masyarakat, dan inisiatif nyata yang dijalankan oleh WAnA bersama para pemuda.' }}
+            {{ $setting('kegiatan_hero_subtitle') }}
         </p>
     </div>
 </div>
@@ -96,6 +94,8 @@
 
     </div>
 </section>
+
+@include('public.partials.dynamic-sections', ['pageKey' => 'kegiatan'])
 
 @endsection
 

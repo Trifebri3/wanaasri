@@ -9,15 +9,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#365e3e]/10 border border-[#365e3e]/20 text-xs font-semibold text-[#365e3e] mb-4">
             <span class="w-2 h-2 rounded-full bg-[#365e3e] animate-pulse"></span>
-            <span>{{ app()->getLocale() === 'en' ? 'WAnA Visual Albums' : 'Dokumentasi Aksi Nyata' }}</span>
+            <span>{{ $setting('galeri_hero_badge', 'Dokumentasi Aksi Nyata') }}</span>
         </div>
         <h1 class="text-3xl md:text-5xl font-extrabold text-[#365e3e] tracking-tight mb-4">
-            {{ app()->getLocale() === 'en' ? 'Photo Albums & Field Actions' : 'Galeri Album Foto Kegiatan' }}
+            {{ $setting('galeri_hero_title', 'Galeri Album Foto Kegiatan') }}
         </h1>
         <p class="max-w-2xl mx-auto text-base text-gray-600 font-light leading-relaxed">
-            {{ app()->getLocale() === 'en'
-                ? 'Explore captured visual moments from every conservation initiative, mangrove planting, youth education, and wildlife campaign in the field.'
-                : 'Jelajahi rangkuman visual dari setiap aksi restorasi, penanaman mangrove, edukasi sekolah alam, dan kampanye satwa liar oleh anak muda.' }}
+            {{ $setting('galeri_hero_subtitle') }}
         </p>
     </div>
 </div>
@@ -193,6 +191,8 @@
 
     </div>
 </section>
+
+@include('public.partials.dynamic-sections', ['pageKey' => 'galeri'])
 
 <!-- Walking Hero Slider Logic -->
 <script>

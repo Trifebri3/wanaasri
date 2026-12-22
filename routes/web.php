@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminAppearanceController;
+use App\Http\Controllers\AdminContentController;
+use App\Http\Controllers\AdminAnalyticsController;
 
 // 1. Language Toggle Route
 Route::get('/lang/{locale}', [LanguageController::class, 'switch'])->name('lang.switch');
@@ -38,6 +41,26 @@ Route::get('/admin/logout', [AdminController::class, 'logout'])->name('admin.log
 // 4. Protected Admin Dashboard Routes
 Route::middleware('admin')->prefix('admin')->group(function () {
     Route::get('/', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+
+    // === MENU 1: SET TAMPILAN WEB ===
+    Route::get('/appearance', [AdminAppearanceController::class, 'index'])->name('admin.appearance.index');
+    Route::post('/appearance', [AdminAppearanceController::class, 'update'])->name('admin.appearance.update');
+    Route::post('/appearance/reset', [AdminAppearanceController::class, 'resetTheme'])->name('admin.appearance.reset');
+
+    // === MENU 2: KONTEN WEB (Blok Dinamis & Isi Web) ===
+    Route::get('/content', [AdminContentController::class, 'index'])->name('admin.content.index');
+    Route::post('/content/sections', [AdminContentController::class, 'storeSection'])->name('admin.sections.store');
+    Route::post('/content/sections/update/{id}', [AdminContentController::class, 'updateSection'])->name('admin.sections.update');
+    Route::get('/content/sections/toggle/{id}', [AdminContentController::class, 'toggleSection'])->name('admin.sections.toggle');
+    Route::get('/content/sections/delete/{id}', [AdminContentController::class, 'deleteSection'])->name('admin.sections.delete');
+    Route::post('/content/static', [AdminContentController::class, 'updateStaticContent'])->name('admin.content.static.update');
+
+    // === MENU 4: ANALISIS (Metadata Kunjungan & Keputusan) ===
+    Route::get('/analytics', [AdminAnalyticsController::class, 'index'])->name('admin.analytics.index');
+    Route::get('/analytics/export', [AdminAnalyticsController::class, 'exportCsv'])->name('admin.analytics.export');
+    Route::get('/analytics/messages', [AdminAnalyticsController::class, 'messagesIndex'])->name('admin.messages.index');
+    Route::get('/analytics/messages/read/{id}', [AdminAnalyticsController::class, 'messageRead'])->name('admin.messages.read');
+    Route::get('/analytics/messages/delete/{id}', [AdminAnalyticsController::class, 'messageDelete'])->name('admin.messages.delete');
     
     // News CRUD
     Route::get('/news', [AdminController::class, 'newsIndex'])->name('admin.news.index');

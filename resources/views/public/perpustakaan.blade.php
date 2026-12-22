@@ -13,19 +13,17 @@
         <div class="inline-flex items-center space-x-3 mb-4">
             <span class="h-[1.5px] w-8 bg-[#d97d25]"></span>
             <span class="text-[#d97d25] tracking-[0.25em] text-xs font-bold uppercase">
-                {{ app()->getLocale() === 'en' ? 'Knowledge & Publications' : 'Pusat Publikasi & Pengetahuan' }}
+                {{ $setting('perpustakaan_hero_badge', 'Pusat Publikasi & Pengetahuan') }}
             </span>
             <span class="h-[1.5px] w-8 bg-[#d97d25]"></span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#365e3e] tracking-tight leading-tight mb-4">
-            {{ app()->getLocale() === 'en' ? 'WAnA Digital Library' : 'Perpustakaan & Dokumen WAnA' }}
+            {{ $setting('perpustakaan_hero_title', 'Perpustakaan & Dokumen WAnA') }}
         </h1>
 
         <p class="max-w-2xl mx-auto text-sm sm:text-base text-gray-600 font-light leading-relaxed">
-            {{ app()->getLocale() === 'en'
-                ? 'Official reports, conservation guides, scientific factsheets, and educational publications released by Warna Asri Untuk Alam.'
-                : 'Arsip laporan tahunan, panduan konservasi lapangan, kajian ilmiah, dan dokumen resmi yang dirilis oleh gerakan Warna Asri Untuk Alam.' }}
+            {{ $setting('perpustakaan_hero_subtitle') }}
         </p>
 
         <!-- Search input box in hero -->
@@ -192,6 +190,8 @@
 
     </div>
 </section>
+
+@include('public.partials.dynamic-sections', ['pageKey' => 'perpustakaan'])
 
 
 <!-- =========================================================================

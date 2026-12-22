@@ -15,6 +15,7 @@ use App\Models\Gallery;
 use App\Models\Slider;
 use App\Models\Document;
 use App\Models\DocumentDownload;
+use App\Services\FileCompressionService;
 
 class AdminController extends Controller
 {
@@ -66,24 +67,27 @@ class AdminController extends Controller
             'galleries' => Gallery::count(),
             'documents' => Document::count(),
             'downloads' => DocumentDownload::count(),
+            'sections' => \App\Models\PageSection::count(),
+            'visits' => \App\Models\PageVisit::count(),
+            'visits_today' => \App\Models\PageVisit::whereDate('visited_at', today())->count(),
+            'messages_unread' => \App\Models\ContactMessage::where('is_read', false)->count(),
         ];
         return view('admin.dashboard', compact('counts'));
     }
 
-    // Helpers
-    private function handleImageUpload(Request $request, $fieldName, $currentPath = null)
+    // Helpers (Semua gambar yang diunggah otomatis dikompres & dioptimasi ke WebP/JPEG)
+    private function handleImageUpload(Request $request, $fieldName, $currentPath = null, string $directory = 'uploads')
     {
         if ($request->hasFile($fieldName)) {
             $request->validate([
-                $fieldName => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120' // max 5MB
+                $fieldName => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240' // max 10MB sebelum kompresi
             ], [
-                "$fieldName.max" => "Ukuran gambar tidak boleh melebihi 5MB.",
+                "$fieldName.max" => "Ukuran gambar tidak boleh melebihi 10MB.",
                 "$fieldName.image" => "Berkas harus berupa gambar valid (JPG, PNG, WEBP, SVG)."
             ]);
 
             $file = $request->file($fieldName);
-            $path = $file->store('uploads', 'public');
-            return '/storage/' . $path;
+            return app(FileCompressionService::class)->storeCompressedImage($file, $directory);
         }
         return $currentPath;
     }
@@ -523,9 +527,9 @@ class AdminController extends Controller
 
         $photos = [];
         if ($request->hasFile('photos')) {
+            $compressor = app(FileCompressionService::class);
             foreach ($request->file('photos') as $file) {
-                $path = $file->store('uploads', 'public');
-                $photos[] = '/storage/' . $path;
+                $photos[] = $compressor->storeCompressedImage($file, 'uploads/galleries');
             }
         }
         if ($request->filled('photo_urls')) {
@@ -580,9 +584,9 @@ class AdminController extends Controller
 
         $photos = is_array($gallery->photos) ? $gallery->photos : [];
         if ($request->hasFile('photos')) {
+            $compressor = app(FileCompressionService::class);
             foreach ($request->file('photos') as $file) {
-                $path = $file->store('uploads', 'public');
-                $photos[] = '/storage/' . $path;
+                $photos[] = $compressor->storeCompressedImage($file, 'uploads/galleries');
             }
         }
         if ($request->filled('photo_urls')) {
@@ -762,16 +766,14 @@ class AdminController extends Controller
         $fileType = $request->file_type ?: 'PDF';
 
         if ($request->hasFile('file_upload')) {
-            $file = $request->file('file_upload');
-            $path = $file->store('documents', 'public');
-            $fileUrl = '/storage/' . $path;
+            $compressed = app(FileCompressionService::class)->storeCompressedDocument($request->file('file_upload'), 'documents');
+            $fileUrl = $compressed['url'];
 
             if (empty($fileSize)) {
-                $bytes = $file->getSize();
-                $fileSize = $bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : round($bytes / 1024, 1) . ' KB';
+                $fileSize = $compressed['size'];
             }
             if (empty($request->file_type)) {
-                $fileType = strtoupper($file->getClientOriginalExtension());
+                $fileType = $compressed['type'];
             }
         }
 
@@ -822,16 +824,14 @@ class AdminController extends Controller
         $fileType = $request->file_type ?: ($document->file_type ?: 'PDF');
 
         if ($request->hasFile('file_upload')) {
-            $file = $request->file('file_upload');
-            $path = $file->store('documents', 'public');
-            $fileUrl = '/storage/' . $path;
+            $compressed = app(FileCompressionService::class)->storeCompressedDocument($request->file('file_upload'), 'documents');
+            $fileUrl = $compressed['url'];
 
             if (empty($request->file_size)) {
-                $bytes = $file->getSize();
-                $fileSize = $bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : round($bytes / 1024, 1) . ' KB';
+                $fileSize = $compressed['size'];
             }
             if (empty($request->file_type)) {
-                $fileType = strtoupper($file->getClientOriginalExtension());
+                $fileType = $compressed['type'];
             }
         }
 

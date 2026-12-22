@@ -8,7 +8,7 @@
 <div class="relative pt-32 pb-20 overflow-hidden border-b border-white/5 bg-[#365e3e]">
     <!-- Silhouette Photo Background -->
     <div class="absolute inset-0 z-0">
-        <img src="{{ asset('images/gambar1.png') }}" alt="WAnA Silhouette" class="w-full h-full object-cover object-center">
+        <img src="{{ $setting('tentang_hero_bg', asset('images/gambar1.png')) }}" alt="WAnA Silhouette" class="w-full h-full object-cover object-center">
         <!-- Rich Sage Green Tint Overlay -->
         <div class="absolute inset-0 bg-[#365e3e]/90 backdrop-blur-[1px]"></div>
     </div>
@@ -16,15 +16,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#d97d25] mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>{{ app()->getLocale() === 'en' ? 'About WAnA' : 'Apa Itu WAnA' }}</span>
+            <span>{{ $setting('tentang_hero_badge', 'Apa Itu WAnA') }}</span>
         </div>
         <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-md">
-            {{ app()->getLocale() === 'en' ? 'Standing for Environmental Action' : 'Warna Asri Untuk Alam' }}
+            {{ $setting('tentang_hero_title', 'Warna Asri Untuk Alam') }}
         </h1>
         <p class="max-w-2xl mx-auto text-base text-gray-200 font-light leading-relaxed drop-shadow">
-            {{ app()->getLocale() === 'en'
-                ? 'A collaborative movement uniting young leaders and local communities to protect biodiversity and build sustainable harmony with nature.'
-                : 'Gerakan kolaboratif pemuda dan masyarakat lokal untuk melindungi keanekaragaman hayati serta menciptakan keharmonisan berkelanjutan bersama alam.' }}
+            {{ $setting('tentang_hero_subtitle') }}
         </p>
     </div>
 </div>
@@ -34,10 +32,10 @@
     <div class="max-w-4xl mx-auto px-6 sm:px-8 text-center">
         <span class="text-xs font-bold text-[#d97d25] uppercase tracking-[0.25em] block mb-4">ARAH GERAK WANA</span>
         <blockquote class="text-2xl sm:text-3xl md:text-4xl font-serif italic text-[#365e3e] leading-relaxed mb-6">
-            &ldquo;Memperkuat keterlibatan orang muda dalam aksi konservasi.&rdquo;
+            &ldquo;{{ $setting('tentang_quote', 'Memperkuat keterlibatan orang muda dalam aksi konservasi.') }}&rdquo;
         </blockquote>
         <p class="text-sm sm:text-base text-gray-600 font-light leading-relaxed max-w-2xl mx-auto">
-            Warna Asri Untuk Alam (WAnA) percaya bahwa masa depan kelestarian bumi berada di tangan generasi yang berani mengambil tindakan nyata hari ini. Melalui perpaduan riset lapangan, kepemimpinan pemuda, dan kolaborasi akar rumput, kami bergerak untuk memulihkan ekosistem dari hulu hingga hilir.
+            {{ $setting('tentang_intro') }}
         </p>
     </div>
 </section>
@@ -123,10 +121,10 @@
             <div class="space-y-6">
                 <div>
                     <span class="text-xs font-bold text-[#d97d25] uppercase tracking-widest block mb-2">VISI KAMI</span>
-                    <h3 class="text-2xl sm:text-3xl font-extrabold text-[#365e3e]">Terwujudnya Ekosistem yang Lestari dan Berkeadilan</h3>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-[#365e3e]">{{ $setting('tentang_visi_title', 'Terwujudnya Ekosistem yang Lestari dan Berkeadilan') }}</h3>
                 </div>
                 <p class="text-sm sm:text-base text-gray-600 font-light leading-relaxed">
-                    Menjadi garda terdepan gerakan orang muda yang tangguh, inklusif, dan berpengaruh dalam menjaga kedaulatan lingkungan hidup serta mewariskan alam yang lestari bagi generasi masa depan.
+                    {{ $setting('tentang_visi_desc') }}
                 </p>
                 <div class="pt-2">
                     <a href="{{ route('public.kontak') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#365e3e] hover:bg-[#28462e] text-white text-xs font-bold uppercase tracking-wider transition shadow-md">
@@ -141,15 +139,15 @@
                 <div class="space-y-3">
                     <div class="p-5 rounded-2xl bg-[#fafbfa] border border-gray-100 flex items-start gap-4">
                         <span class="w-7 h-7 rounded-lg bg-[#365e3e] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
-                        <p class="text-xs sm:text-sm text-gray-700 font-light">Mendorong partisipasi aktif anak muda dalam riset konservasi dan aksi restorasi habitat alam.</p>
+                        <p class="text-xs sm:text-sm text-gray-700 font-light">{{ $setting('tentang_misi_1') }}</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-[#fafbfa] border border-gray-100 flex items-start gap-4">
                         <span class="w-7 h-7 rounded-lg bg-[#365e3e] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
-                        <p class="text-xs sm:text-sm text-gray-700 font-light">Membangun kemitraan erat dengan masyarakat adat dan komunitas lokal sebagai penjaga garis depan hutan.</p>
+                        <p class="text-xs sm:text-sm text-gray-700 font-light">{{ $setting('tentang_misi_2') }}</p>
                     </div>
                     <div class="p-5 rounded-2xl bg-[#fafbfa] border border-gray-100 flex items-start gap-4">
                         <span class="w-7 h-7 rounded-lg bg-[#365e3e] text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
-                        <p class="text-xs sm:text-sm text-gray-700 font-light">Menghasilkan narasi edukasi iklim yang kontekstual, menarik, dan menjangkau lintas generasi.</p>
+                        <p class="text-xs sm:text-sm text-gray-700 font-light">{{ $setting('tentang_misi_3') }}</p>
                     </div>
                 </div>
             </div>
@@ -157,5 +155,7 @@
         </div>
     </div>
 </section>
+
+@include('public.partials.dynamic-sections', ['pageKey' => 'tentang'])
 
 @endsection

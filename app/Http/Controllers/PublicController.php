@@ -13,6 +13,7 @@ use App\Models\Gallery;
 use App\Models\Slider;
 use App\Models\Document;
 use App\Models\DocumentDownload;
+use App\Models\ContactMessage;
 
 class PublicController extends Controller
 {
@@ -52,13 +53,15 @@ class PublicController extends Controller
 
     public function kontakSubmit(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|max:100',
-            'phone' => 'nullable|string|max:30',
+            'phone' => 'nullable|string|max:100',
             'subject' => 'required|string|max:150',
             'message' => 'required|string|max:2000',
         ]);
+
+        ContactMessage::create($validated);
 
         return redirect()->route('public.kontak')->with('success', app()->getLocale() === 'en' 
             ? 'Thank you! Your message has been sent to WAnA. We will get back to you shortly.' 

@@ -13,19 +13,17 @@
         <div class="inline-flex items-center space-x-3 mb-4">
             <span class="h-[1.5px] w-8 bg-[#d97d25]"></span>
             <span class="text-[#d97d25] tracking-[0.25em] text-xs font-bold uppercase">
-                {{ app()->getLocale() === 'en' ? 'Get In Touch' : 'Terhubung Bersama WAnA' }}
+                {{ $setting('kontak_hero_badge', 'Terhubung Bersama WAnA') }}
             </span>
             <span class="h-[1.5px] w-8 bg-[#d97d25]"></span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-[#365e3e] tracking-tight leading-tight mb-4">
-            {{ app()->getLocale() === 'en' ? 'Contact Us' : 'Hubungi Kami' }}
+            {{ $setting('kontak_hero_title', 'Hubungi Kami') }}
         </h1>
 
         <p class="max-w-2xl mx-auto text-sm sm:text-base text-gray-600 font-light leading-relaxed">
-            {{ app()->getLocale() === 'en'
-                ? 'We welcome inquiries, collaboration proposals, scientific research partnerships, and community initiatives.'
-                : 'Kami terbuka untuk dialog, inisiasi kemitraan strategis, kolaborasi riset, serta dukungan gerakan konservasi berbasis alam bersama Anda.' }}
+            {{ $setting('kontak_hero_subtitle') }}
         </p>
     </div>
 </div>
@@ -65,8 +63,8 @@
                         </div>
                         <div>
                             <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold mb-1">Email Resmi</span>
-                            <a href="mailto:wanaasriofficial@gmail.com" class="text-base font-bold text-[#365e3e] hover:text-[#d97d25] transition break-all block">
-                                wanaasriofficial@gmail.com
+                            <a href="mailto:{{ $setting('kontak_email', 'wanaasriofficial@gmail.com') }}" class="text-base font-bold text-[#365e3e] hover:text-[#d97d25] transition break-all block">
+                                {{ $setting('kontak_email', 'wanaasriofficial@gmail.com') }}
                             </a>
                             <p class="text-xs text-gray-500 font-light mt-1">Korespondensi umum, permohonan data, & kemitraan.</p>
                         </div>
@@ -80,9 +78,9 @@
                         <div>
                             <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold mb-1">Pusat Gerakan & Operasional</span>
                             <div class="text-sm font-bold text-gray-800">
-                                Banda Aceh, Aceh — Indonesia
+                                {{ $setting('kontak_location', 'Banda Aceh, Aceh — Indonesia') }}
                             </div>
-                            <p class="text-xs text-gray-500 font-light mt-1">Mencakup wilayah kerja di Lanskap Ekosistem Leuser & Pesisir Aceh.</p>
+                            <p class="text-xs text-gray-500 font-light mt-1">{{ $setting('kontak_location_desc', 'Mencakup wilayah kerja di Lanskap Ekosistem Leuser & Pesisir Aceh.') }}</p>
                         </div>
                     </div>
 
@@ -93,8 +91,8 @@
                         </div>
                         <div>
                             <span class="block text-xs uppercase tracking-wider text-gray-400 font-bold mb-1">Kanal Resmi Instagram</span>
-                            <a href="https://instagram.com/wanaasri.id" target="_blank" rel="noopener noreferrer" class="text-base font-bold text-[#365e3e] hover:text-[#d97d25] transition block">
-                                @wanaasri.id
+                            <a href="{{ $setting('kontak_instagram_url', 'https://instagram.com/wanaasri.id') }}" target="_blank" rel="noopener noreferrer" class="text-base font-bold text-[#365e3e] hover:text-[#d97d25] transition block">
+                                {{ $setting('kontak_instagram', '@wanaasri.id') }}
                             </a>
                             <p class="text-xs text-gray-500 font-light mt-1">Pembaruan kabar lapangan & dokumentasi aksi visual.</p>
                         </div>
@@ -202,5 +200,7 @@
 
     </div>
 </section>
+
+@include('public.partials.dynamic-sections', ['pageKey' => 'kontak'])
 
 @endsection

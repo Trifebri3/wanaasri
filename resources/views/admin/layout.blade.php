@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('page_title', 'Admin Panel') - WAnA Impact Report</title>
+    <title>@yield('page_title', 'Admin Panel') - WAnA CMS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -21,135 +21,159 @@
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
+    @stack('styles')
 </head>
 <body class="bg-[#f4f6f4] min-h-screen flex text-gray-800 antialiased">
 
-    <!-- =========================================================================
-         DESKTOP SIDEBAR
-    ========================================================================= -->
+    <!-- DESKTOP SIDEBAR -->
     <aside class="w-72 bg-[#365e3e] text-white flex-shrink-0 hidden md:flex flex-col border-r border-white/10 shadow-xl z-30">
         
         <!-- Brand Header -->
-        <div class="p-6 border-b border-white/10 flex items-center justify-between bg-[#28462e]">
+        <div class="p-5 border-b border-white/10 flex items-center justify-between bg-[#28462e]">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 group">
                 <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md">
                     <img src="{{ asset('images/logo1.png') }}" alt="WAnA" class="max-h-full max-w-full object-contain">
                 </div>
                 <div>
                     <span class="text-base font-black tracking-wider text-white block leading-tight">WAnA PANEL</span>
-                    <span class="text-[11px] text-[#d97d25] font-semibold tracking-wide">Pusat Kelola Konten</span>
+                    <span class="text-[11px] text-[#d97d25] font-semibold tracking-wide">Dynamic CMS & Analisis</span>
                 </div>
             </a>
         </div>
 
-        <!-- Navigation Menu -->
-        <nav class="flex-grow p-4 space-y-6 overflow-y-auto">
+        <!-- Navigation Menu (4 Pilar Utama Sesuai Permintaan) -->
+        <nav class="flex-grow p-4 space-y-5 overflow-y-auto">
             
-            <!-- Group 1: Ikhtisar -->
+            <!-- Dashboard -->
             <div>
-                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Ikhtisar</span>
-                <div class="space-y-1">
-                    <a href="{{ route('admin.dashboard') }}" 
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.dashboard') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                        <span>Dashboard Utama</span>
-                    </a>
-                </div>
+                <a href="{{ route('admin.dashboard') }}" 
+                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.dashboard') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/85 hover:bg-white/10 hover:text-white' }}">
+                    <svg class="w-4 h-4 {{ request()->routeIs('admin.dashboard') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>Dashboard Utama</span>
+                </a>
             </div>
 
-            <!-- Group 2: Tampilan Beranda -->
+            <!-- MENU 1: SET TAMPILAN WEB -->
             <div>
-                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Tampilan Beranda</span>
+                <div class="px-3 mb-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-[#d97d25] text-white text-[10px] font-black flex items-center justify-center">1</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/80">Set Tampilan Web</span>
+                </div>
                 <div class="space-y-1">
-                    <a href="{{ route('admin.sliders.index') }}" 
-                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.sliders.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                    <a href="{{ route('admin.appearance.index') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.appearance.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                         <div class="flex items-center gap-3">
-                            <svg class="w-4 h-4 {{ request()->routeIs('admin.sliders.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                            <span>Slider Banner Beranda</span>
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.appearance.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                            <span>Warna, Background & Judul</span>
                         </div>
-                        <span class="text-[9px] px-2 py-0.5 rounded-full {{ request()->routeIs('admin.sliders.*') ? 'bg-[#365e3e]/10 text-[#365e3e]' : 'bg-[#d97d25] text-white' }} font-bold">Hero</span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded-full {{ request()->routeIs('admin.appearance.*') ? 'bg-[#365e3e]/10 text-[#365e3e]' : 'bg-[#d97d25] text-white' }} font-bold">Tema</span>
+                    </a>
+                    <a href="{{ route('admin.sliders.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.sliders.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.sliders.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span>Slider Banner Beranda</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Group 3: Konten & Publikasi -->
+            <!-- MENU 2: KONTEN WEB -->
             <div>
-                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Publikasi & Dokumen</span>
+                <div class="px-3 mb-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-[#d97d25] text-white text-[10px] font-black flex items-center justify-center">2</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/80">Konten Web</span>
+                </div>
                 <div class="space-y-1">
-                    <!-- Berita -->
-                    <a href="{{ route('admin.news.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.news.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.news.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2v3m2 3V10"/></svg>
-                        <span>Berita & Publikasi</span>
+                    <a href="{{ route('admin.content.index') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.content.*') || request()->routeIs('admin.sections.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.content.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                            <span>Isi & Blok Konten Web</span>
+                        </div>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded-full {{ request()->routeIs('admin.content.*') ? 'bg-[#365e3e]/10 text-[#365e3e]' : 'bg-white/20 text-white' }} font-bold">+Blok</span>
                     </a>
-
-                    <!-- Proyek & Program -->
-                    <a href="{{ route('admin.programs.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.programs.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.programs.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                        <span>Proyek & Fokus Isu</span>
-                    </a>
-
-                    <!-- Galeri Visual -->
                     <a href="{{ route('admin.galleries.index') }}" 
                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.galleries.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                         <svg class="w-4 h-4 {{ request()->routeIs('admin.galleries.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                         <span>Galeri Foto & Album</span>
                     </a>
-
-                    <!-- Dokumen Perpustakaan -->
-                    <a href="{{ route('admin.documents.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.documents.index') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.documents.index') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
-                        <span>Dokumen & Pustaka</span>
+                    <a href="{{ route('admin.programs.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.programs.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.programs.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span>Program & Fokus Isu</span>
                     </a>
-
-                    <!-- Tracking Unduhan -->
-                    <a href="{{ route('admin.documents.downloads') }}" 
-                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.documents.downloads') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                        <div class="flex items-center gap-3">
-                            <svg class="w-4 h-4 {{ request()->routeIs('admin.documents.downloads') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                            <span>Tracking Unduhan</span>
-                        </div>
-                        <span class="text-[9px] px-2 py-0.5 rounded-full {{ request()->routeIs('admin.documents.downloads') ? 'bg-[#365e3e]/10 text-[#365e3e]' : 'bg-white/20 text-white' }} font-bold">Email Leads</span>
+                    <a href="{{ route('admin.impacts.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.impacts.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.impacts.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                        <span>Statistik Dampak</span>
                     </a>
-                </div>
-            </div>
-
-            <!-- Group 4: Organisasi & Gerakan -->
-            <div>
-                <span class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-white/50 block mb-2">Organisasi & Gerakan</span>
-                <div class="space-y-1">
-                    <!-- Anggota Tim -->
                     <a href="{{ route('admin.teams.index') }}" 
                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.teams.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                         <svg class="w-4 h-4 {{ request()->routeIs('admin.teams.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         <span>Tim Pengurus & Dewan</span>
                     </a>
-
-                    <!-- Kolaborator -->
                     <a href="{{ route('admin.collaborators.index') }}" 
                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.collaborators.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.collaborators.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.collaborators.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         <span>Mitra & Kolaborator</span>
                     </a>
-
-                    <!-- Dampak -->
-                    <a href="{{ route('admin.impacts.index') }}" 
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.impacts.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
-                        <svg class="w-4 h-4 {{ request()->routeIs('admin.impacts.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                        <span>Statistik Dampak (Impact)</span>
+                    <a href="{{ route('admin.documents.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.documents.index') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.documents.index') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                        <span>Dokumen & Pustaka</span>
                     </a>
+                </div>
+            </div>
 
-                    <!-- Kegiatan -->
+            <!-- MENU 3: BERITA / ARTIKEL -->
+            <div>
+                <div class="px-3 mb-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-[#d97d25] text-white text-[10px] font-black flex items-center justify-center">3</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/80">Berita / Artikel</span>
+                </div>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.news.index') }}" 
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.news.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <svg class="w-4 h-4 {{ request()->routeIs('admin.news.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 00-2-2v3m2 3V10"/></svg>
+                        <span>Upload Berita & Artikel</span>
+                    </a>
                     <a href="{{ route('admin.activities.index') }}" 
                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.activities.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
                         <svg class="w-4 h-4 {{ request()->routeIs('admin.activities.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <span>Agenda Kegiatan</span>
+                        <span>Laporan & Agenda Kegiatan</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- MENU 4: ANALISIS -->
+            <div>
+                <div class="px-3 mb-2 flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-[#d97d25] text-white text-[10px] font-black flex items-center justify-center">4</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-white/80">Analisis</span>
+                </div>
+                <div class="space-y-1">
+                    <a href="{{ route('admin.analytics.index') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.analytics.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.analytics.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            <span>Metadata Kunjungan & Keputusan</span>
+                        </div>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded-full {{ request()->routeIs('admin.analytics.*') ? 'bg-[#365e3e]/10 text-[#365e3e]' : 'bg-emerald-500/80 text-white' }} font-bold">Live</span>
+                    </a>
+                    <a href="{{ route('admin.documents.downloads') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.documents.downloads') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.documents.downloads') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>Tracking Unduhan & Leads</span>
+                        </div>
+                    </a>
+                    <a href="{{ route('admin.messages.index') }}" 
+                       class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition duration-150 {{ request()->routeIs('admin.messages.*') ? 'bg-white text-[#365e3e] shadow-md' : 'text-white/80 hover:bg-white/10 hover:text-white' }}">
+                        <div class="flex items-center gap-3">
+                            <svg class="w-4 h-4 {{ request()->routeIs('admin.messages.*') ? 'text-[#365e3e]' : 'text-white/70' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>Pesan Masuk Kontak</span>
+                        </div>
                     </a>
                 </div>
             </div>
@@ -178,9 +202,7 @@
         </div>
     </aside>
 
-    <!-- =========================================================================
-         MAIN CONTENT AREA
-    ========================================================================= -->
+    <!-- MAIN CONTENT AREA -->
     <div class="flex-grow flex flex-col min-w-0 min-h-screen">
         
         <!-- Header Topbar -->
@@ -214,17 +236,25 @@
                     </button>
                 </div>
                 <nav class="flex-grow p-4 space-y-1 overflow-y-auto text-xs font-bold">
-                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dashboard</a>
-                    <a href="{{ route('admin.sliders.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.sliders.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Slider Banner Beranda</a>
-                    <a href="{{ route('admin.news.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.news.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Berita</a>
-                    <a href="{{ route('admin.programs.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.programs.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Proyek & Program</a>
-                    <a href="{{ route('admin.galleries.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.galleries.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Galeri Visual</a>
-                    <a href="{{ route('admin.documents.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.documents.index') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dokumen & Pustaka</a>
-                    <a href="{{ route('admin.documents.downloads') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.documents.downloads') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Tracking Unduhan</a>
-                    <a href="{{ route('admin.teams.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.teams.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Anggota Tim</a>
-                    <a href="{{ route('admin.collaborators.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.collaborators.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Kolaborator</a>
-                    <a href="{{ route('admin.impacts.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.impacts.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dampak</a>
-                    <a href="{{ route('admin.activities.index') }}" class="block px-3 py-2.5 rounded-lg {{ request()->routeIs('admin.activities.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Kegiatan</a>
+                    <a href="{{ route('admin.dashboard') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.dashboard') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dashboard</a>
+                    <div class="pt-3 pb-1 px-3 text-[10px] uppercase tracking-wider text-[#d97d25]">1. Set Tampilan Web</div>
+                    <a href="{{ route('admin.appearance.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.appearance.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Warna, Background & Judul</a>
+                    <a href="{{ route('admin.sliders.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.sliders.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Slider Banner Beranda</a>
+                    <div class="pt-3 pb-1 px-3 text-[10px] uppercase tracking-wider text-[#d97d25]">2. Konten Web</div>
+                    <a href="{{ route('admin.content.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.content.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Isi & Blok Konten Web</a>
+                    <a href="{{ route('admin.galleries.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.galleries.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Galeri Foto & Album</a>
+                    <a href="{{ route('admin.programs.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.programs.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Program & Fokus Isu</a>
+                    <a href="{{ route('admin.impacts.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.impacts.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Statistik Dampak</a>
+                    <a href="{{ route('admin.teams.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.teams.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Tim Pengurus</a>
+                    <a href="{{ route('admin.collaborators.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.collaborators.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Mitra & Kolaborator</a>
+                    <a href="{{ route('admin.documents.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.documents.index') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Dokumen & Pustaka</a>
+                    <div class="pt-3 pb-1 px-3 text-[10px] uppercase tracking-wider text-[#d97d25]">3. Berita / Artikel</div>
+                    <a href="{{ route('admin.news.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.news.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Upload Berita & Artikel</a>
+                    <a href="{{ route('admin.activities.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.activities.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Laporan & Agenda Kegiatan</a>
+                    <div class="pt-3 pb-1 px-3 text-[10px] uppercase tracking-wider text-[#d97d25]">4. Analisis</div>
+                    <a href="{{ route('admin.analytics.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.analytics.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Metadata Kunjungan</a>
+                    <a href="{{ route('admin.documents.downloads') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.documents.downloads') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Tracking Unduhan</a>
+                    <a href="{{ route('admin.messages.index') }}" class="block px-3 py-2 rounded-lg {{ request()->routeIs('admin.messages.*') ? 'bg-white text-[#365e3e]' : 'text-white/80' }}">Pesan Masuk Kontak</a>
                 </nav>
                 <div class="p-4 border-t border-white/10 bg-[#28462e]">
                     <a href="{{ route('admin.logout') }}" class="block text-center py-2 px-4 rounded-lg bg-red-600 text-white font-bold text-xs">Keluar</a>
@@ -235,7 +265,6 @@
         <!-- Main Body -->
         <main class="flex-grow p-6 lg:p-8 max-w-7xl w-full mx-auto">
             
-            <!-- Flash Message: Sukses -->
             @if(session('success'))
                 <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-2xl flex items-center justify-between shadow-sm" id="success-alert">
                     <div class="flex items-center gap-3">
@@ -250,7 +279,6 @@
                 </div>
             @endif
 
-            <!-- Flash Message: Error Input -->
             @if($errors->any())
                 <div class="mb-6 bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-2xl shadow-sm">
                     <div class="flex items-center gap-2 mb-2 font-bold text-xs uppercase tracking-wider text-rose-700">

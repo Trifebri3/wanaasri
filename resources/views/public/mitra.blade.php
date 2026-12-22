@@ -8,22 +8,20 @@
 <div class="relative pt-32 pb-20 overflow-hidden border-b border-white/5 bg-[#365e3e]">
     <!-- Silhouette Photo Background -->
     <div class="absolute inset-0 z-0">
-        <img src="{{ asset('images/gambar1.png') }}" alt="WAnA Silhouette" class="w-full h-full object-cover object-center">
+        <img src="{{ $setting('mitra_hero_bg', asset('images/gambar1.png')) }}" alt="WAnA Silhouette" class="w-full h-full object-cover object-center">
         <div class="absolute inset-0 bg-[#365e3e]/90 backdrop-blur-[1px]"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#d97d25] mb-4">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>{{ app()->getLocale() === 'en' ? 'Collaborative Network' : 'Jejaring Kolaboratif' }}</span>
+            <span>{{ $setting('mitra_hero_badge', 'Jejaring Kolaboratif') }}</span>
         </div>
         <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-4 drop-shadow-md">
-            {{ app()->getLocale() === 'en' ? 'Our Partners & Allies' : 'Mitra & Kolaborator WAnA' }}
+            {{ $setting('mitra_hero_title', 'Mitra & Kolaborator WAnA') }}
         </h1>
         <p class="max-w-2xl mx-auto text-base text-gray-200 font-light leading-relaxed drop-shadow">
-            {{ app()->getLocale() === 'en'
-                ? 'Conserving nature is an expansive shared endeavor. We work alongside grassroots communities, research bodies, civil society, and responsible partners.'
-                : 'Menjaga kelestarian alam adalah ikhtiar kolektif. Kami berjalan berdampingan bersama komunitas akar rumput, lembaga riset, masyarakat adat, dan mitra strategis.' }}
+            {{ $setting('mitra_hero_subtitle') }}
         </p>
     </div>
 </div>
@@ -93,6 +91,8 @@
 
     </div>
 </section>
+
+@include('public.partials.dynamic-sections', ['pageKey' => 'mitra'])
 
 @endsection
 

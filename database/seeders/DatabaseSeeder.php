@@ -15,6 +15,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(WanaSeeder::class);
+        $this->call([
+            WanaSeeder::class,
+            SiteSettingSeeder::class,
+        ]);
     }
 }
